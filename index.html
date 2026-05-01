@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0f766e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Kharcha Bahi">
+    <title>Kharcha Bahi</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div class="hero-copy-wrap">
+          <p class="eyebrow">Personal expense tracker</p>
+          <h1>Kharcha Bahi</h1>
+          <p class="hero-copy">A private pocket ledger for your iPhone with quick entries, monthly focus, and simple backups.</p>
+        </div>
+        <div class="hero-side">
+          <div class="hero-badge">
+            <span class="hero-badge-label">This month</span>
+            <strong id="heroMonthSpend">Rs 0.00</strong>
+            <small>spent so far</small>
+          </div>
+          <button id="installBtn" class="ghost-btn hidden" type="button">Install</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="summary-grid">
+          <article class="stat-card balance">
+            <p>Total Balance</p>
+            <h2 id="balanceValue">Rs 0.00</h2>
+            <span id="balanceTrend" class="stat-note">A calm month starts with clarity.</span>
+          </article>
+          <article class="stat-card income">
+            <p>Total Income</p>
+            <h3 id="incomeValue">Rs 0.00</h3>
+          </article>
+          <article class="stat-card expense">
+            <p>Total Expense</p>
+            <h3 id="expenseValue">Rs 0.00</h3>
+          </article>
+          <article class="stat-card budget">
+            <p>Budget Pulse</p>
+            <h3 id="budgetLeftValue">Rs 0.00</h3>
+            <div class="budget-meter">
+              <div id="budgetMeterFill" class="budget-meter-fill"></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="split-grid">
+          <section class="panel feature-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Month snapshot</p>
+                <h2>Spending insight</h2>
+              </div>
+            </div>
+            <p id="insightText" class="insight-copy">Add a few transactions and this space will start highlighting your spending pattern.</p>
+            <div class="accent-orb accent-orb-left"></div>
+          </section>
+
+          <section class="panel feature-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Top categories</p>
+                <h2>Where money goes</h2>
+              </div>
+            </div>
+            <div id="categorySummary" class="summary-list"></div>
+            <div class="accent-orb accent-orb-right"></div>
+          </section>
+        </section>
+
+        <section class="panel journal-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Quick entry</p>
+              <h2>Add transaction</h2>
+            </div>
+          </div>
+          <form id="transactionForm" class="form-grid">
+            <label>
+              <span>Type</span>
+              <select id="typeInput" required>
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+              </select>
+            </label>
+            <label>
+              <span>Amount</span>
+              <input id="amountInput" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" required>
+            </label>
+            <label>
+              <span>Category</span>
+              <select id="categoryInput" required></select>
+            </label>
+            <label>
+              <span>Date</span>
+              <input id="dateInput" type="date" required>
+            </label>
+            <label class="full-width">
+              <span>Notes</span>
+              <input id="notesInput" type="text" maxlength="120" placeholder="Optional note">
+            </label>
+            <div class="form-actions full-width">
+              <button class="primary-btn" type="submit">Save transaction</button>
+              <button class="secondary-btn" id="resetEditBtn" type="button">Clear</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="lux-grid">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">This month</p>
+                <h2>Budget</h2>
+              </div>
+            </div>
+            <form id="budgetForm" class="inline-form">
+              <label>
+                <span>Monthly budget</span>
+                <input id="budgetInput" type="number" inputmode="decimal" min="0" step="0.01" placeholder="25000">
+              </label>
+              <button class="primary-btn" type="submit">Save budget</button>
+            </form>
+            <p id="budgetStatus" class="helper-text"></p>
+          </section>
+
+          <section class="panel ritual-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Custom setup</p>
+                <h2>Categories</h2>
+              </div>
+            </div>
+            <form id="categoryForm" class="inline-form">
+              <label>
+                <span>New category</span>
+                <input id="newCategoryInput" type="text" maxlength="40" placeholder="Gym">
+              </label>
+              <button class="primary-btn" type="submit">Add category</button>
+            </form>
+            <p class="helper-text">Shape the tracker around your real life: rent, chai, subscriptions, or anything personal.</p>
+            <div id="categoryChips" class="chips"></div>
+          </section>
+
+          <section class="panel spotlight-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Focus card</p>
+                <h2>Money mood</h2>
+              </div>
+            </div>
+            <div class="spotlight-copy">
+              <strong id="moneyMoodTitle">Steady and clear</strong>
+              <p id="moneyMoodText">As you log more entries, this card will reflect the tone of your spending habits.</p>
+            </div>
+          </section>
+        </section>
+
+        <section class="panel ledger-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Records</p>
+              <h2>Transactions</h2>
+            </div>
+            <div class="toolbar">
+              <button id="exportCsvBtn" class="secondary-btn" type="button">Export CSV</button>
+              <button id="exportJsonBtn" class="secondary-btn" type="button">Backup JSON</button>
+              <label class="import-label secondary-btn">
+                Restore JSON
+                <input id="importJsonInput" type="file" accept="application/json" hidden>
+              </label>
+            </div>
+          </div>
+          <div class="filters">
+            <input id="searchInput" type="search" placeholder="Search by category or note">
+            <select id="filterInput">
+              <option value="all">All</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </div>
+          <div id="transactionList" class="transaction-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="transactionTemplate">
+      <article class="transaction-card">
+        <div class="transaction-main">
+          <span class="type-pill"></span>
+          <p class="transaction-title"></p>
+          <p class="transaction-meta"></p>
+        </div>
+        <div class="transaction-actions">
+          <p class="transaction-amount"></p>
+          <div class="action-row">
+            <button class="link-btn edit-btn" type="button">Edit</button>
+            <button class="link-btn delete-btn" type="button">Delete</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>

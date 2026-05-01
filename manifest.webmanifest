@@ -1,0 +1,17 @@
+{
+  "name": "Kharcha Bahi",
+  "short_name": "Kharcha",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f3",
+  "theme_color": "#0f766e",
+  "description": "Simple personal expense tracker for iPhone-friendly use.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='56' fill='%230f766e'/%3E%3Cpath d='M64 76h128v28H64zm0 48h128v28H64zm0 48h82v28H64z' fill='white'/%3E%3C/svg%3E",
+      "sizes": "256x256",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
